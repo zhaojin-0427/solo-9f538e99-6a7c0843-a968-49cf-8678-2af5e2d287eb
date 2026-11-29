@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>试釉调配台</title>
+  <title>试釉调配台 · 双工位</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>试釉调配台</h1>
+  <h1>试釉调配台 <span class="muted">双工位并行</span></h1>
   <div id="msg" class="msg" hidden></div>
+  <div id="pause-banner" class="msg err" hidden></div>
 
   <section class="card" id="barrel-card">
     <h2>桶况</h2>
@@ -42,31 +43,41 @@
 
   <section class="card" id="plan-card" hidden>
     <h2>配比方案</h2>
-    <button id="plan-btn">计算方案</button>
+    <button id="plan-btn">计算 / 重算方案</button>
     <div id="plan-info"></div>
   </section>
 
-  <section class="card" id="pick-card" hidden>
-    <h2>领料</h2>
-    <button id="pick-btn">领下一袋</button>
-    <div id="pending-info"></div>
-    <form id="report-form" class="grid-form" hidden>
+  <section class="card" id="legacy-card" hidden>
+    <h2>旧流程待报袋补报</h2>
+    <div id="legacy-info"></div>
+    <form id="legacy-form" class="grid-form" hidden>
       <label>实称总重（克）<input name="actual_total" type="number" min="1" step="1" required></label>
       <label>实称色料重（克）<input name="actual_colorant" type="number" min="0" step="1" required></label>
-      <button type="submit">实称上报</button>
+      <button type="submit">实称补报</button>
     </form>
   </section>
 
+  <div class="stations">
+    <section class="card station-card" id="station-1-card" hidden>
+      <h2>1 号工位 <span id="station-1-badge" class="badge"></span></h2>
+      <div id="station-1-body"></div>
+    </section>
+    <section class="card station-card" id="station-2-card" hidden>
+      <h2>2 号工位 <span id="station-2-badge" class="badge"></span></h2>
+      <div id="station-2-body"></div>
+    </section>
+  </div>
+
   <section class="card" id="seal-card" hidden>
     <h2>封桶</h2>
-    <button id="seal-btn">校验并发合格签</button>
+    <button id="seal-btn">校验并发合格签（两工位清空后）</button>
     <div id="seal-info"></div>
   </section>
 
   <section class="card" id="log-card" hidden>
     <h2>入桶台账</h2>
     <table id="log-table">
-      <thead><tr><th>袋号</th><th>实称总重</th><th>实称色料重</th><th>上报时间</th></tr></thead>
+      <thead><tr><th>袋号</th><th>实称总重</th><th>实称色料重</th><th>许可号</th><th>入桶时间</th></tr></thead>
       <tbody></tbody>
     </table>
   </section>
